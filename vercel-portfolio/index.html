@@ -1,0 +1,1324 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Naman | Graphic Designer Portfolio</title>
+  <style>
+    :root {
+      --bg: #07080b;
+      --ink: #f7f3ea;
+      --muted: #b8b2a6;
+      --soft: #7f8790;
+      --panel: rgba(255, 255, 255, 0.075);
+      --panel-strong: rgba(255, 255, 255, 0.12);
+      --line: rgba(255, 255, 255, 0.16);
+      --cyan: #5ee7ff;
+      --pink: #ff4db8;
+      --amber: #ffd36e;
+      --lime: #90ffb7;
+      --red: #ff6b6b;
+      --max: 1220px;
+      --radius: 18px;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        linear-gradient(115deg, rgba(94, 231, 255, 0.13), transparent 28%),
+        linear-gradient(250deg, rgba(255, 77, 184, 0.12), transparent 30%),
+        linear-gradient(180deg, #040508 0%, var(--bg) 44%, #10100d 100%);
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(rgba(255,255,255,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.028) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: linear-gradient(to bottom, black, transparent 78%);
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: -20%;
+      z-index: -3;
+      background: conic-gradient(from 90deg at 50% 50%, #081015, #181018, #141307, #081015);
+      animation: slowSpin 28s linear infinite;
+      opacity: 0.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    button,
+    input,
+    textarea {
+      font: inherit;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid var(--line);
+      background: rgba(7, 8, 11, 0.72);
+      backdrop-filter: blur(18px);
+    }
+
+    .nav {
+      width: min(var(--max), calc(100% - 32px));
+      min-height: 72px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 22px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 950;
+      letter-spacing: 0.28em;
+      white-space: nowrap;
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,0.25);
+      border-radius: 10px;
+      color: #050505;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      letter-spacing: 0;
+      box-shadow: 0 0 28px rgba(94, 231, 255, 0.22);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(12px, 2vw, 26px);
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 800;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding: 10px 0;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 4px;
+      height: 2px;
+      border-radius: 99px;
+      transform: scaleX(0);
+      background: linear-gradient(90deg, var(--cyan), var(--pink), var(--amber));
+      transition: transform 220ms ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: white;
+    }
+
+    .nav-links a:hover::after,
+    .nav-links a.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .hire,
+    .btn,
+    .send {
+      border: 0;
+      cursor: pointer;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .hire {
+      min-height: 38px;
+      padding: 0 16px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      color: #050505;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+      box-shadow: 0 14px 34px rgba(94, 231, 255, 0.18);
+    }
+
+    .hire:hover,
+    .btn:hover,
+    .send:hover {
+      transform: translateY(-2px);
+    }
+
+    main {
+      position: relative;
+      z-index: 1;
+    }
+
+    section {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 92px 0;
+    }
+
+    .hero {
+      min-height: calc(100vh - 72px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(320px, 0.72fr);
+      gap: clamp(28px, 6vw, 84px);
+      align-items: center;
+      padding-top: 56px;
+    }
+
+    .eyebrow {
+      margin: 0 0 12px;
+      color: var(--amber);
+      letter-spacing: 0.38em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-weight: 950;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      max-width: 9ch;
+      font-size: clamp(70px, 12vw, 162px);
+      line-height: 0.83;
+    }
+
+    h2 {
+      font-size: clamp(42px, 6vw, 82px);
+      line-height: 0.95;
+    }
+
+    .gradient-text {
+      color: transparent;
+      background: linear-gradient(100deg, #fff, var(--cyan), var(--pink), var(--amber));
+      background-size: 220% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      animation: shimmer 5s ease-in-out infinite;
+    }
+
+    .lead {
+      max-width: 760px;
+      margin: 20px 0 0;
+      color: var(--muted);
+      font-size: clamp(17px, 1.8vw, 22px);
+      line-height: 1.72;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 28px;
+    }
+
+    .btn {
+      min-height: 44px;
+      padding: 0 18px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      color: white;
+      background: rgba(255,255,255,0.075);
+      font-weight: 900;
+    }
+
+    .btn.primary {
+      color: #050505;
+      background: linear-gradient(135deg, var(--cyan), var(--lime));
+      box-shadow: 0 16px 42px rgba(144, 255, 183, 0.18);
+    }
+
+    .hero-board {
+      position: relative;
+      width: 100%;
+      min-height: 570px;
+      overflow: hidden;
+      perspective: 1100px;
+    }
+
+    .hero-card {
+      position: absolute;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 22px;
+      background: #111;
+      box-shadow: 0 28px 70px rgba(0,0,0,0.38);
+      animation: cardFloat 7s ease-in-out infinite;
+    }
+
+    .hero-card img {
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+    }
+
+    .hero-card.one {
+      inset: 34px 16px auto auto;
+      width: 76%;
+      aspect-ratio: 0.78;
+      transform: rotate(5deg);
+    }
+
+    .hero-card.two {
+      left: 0;
+      bottom: 50px;
+      width: 48%;
+      aspect-ratio: 1;
+      transform: rotate(-8deg);
+      animation-delay: -2s;
+    }
+
+    .hero-card.three {
+      right: 6px;
+      bottom: 0;
+      width: 43%;
+      aspect-ratio: 1.18;
+      transform: rotate(9deg);
+      animation-delay: -4s;
+    }
+
+    .ticker {
+      width: 100%;
+      overflow: hidden;
+      border-block: 1px solid var(--line);
+      background: rgba(255,255,255,0.045);
+      contain: paint;
+    }
+
+    .ticker-track {
+      width: max-content;
+      display: flex;
+      gap: 28px;
+      padding: 15px 0;
+      color: var(--muted);
+      font-weight: 950;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      animation: marquee 22s linear infinite;
+    }
+
+    .ticker-track span {
+      white-space: nowrap;
+    }
+
+    .section-head {
+      display: grid;
+      gap: 14px;
+      justify-items: center;
+      text-align: center;
+      margin-bottom: 34px;
+    }
+
+    .section-head .lead {
+      margin-top: 0;
+      max-width: 880px;
+    }
+
+    .service-grid,
+    .skill-grid,
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card,
+    .skill-card,
+    .stat-card,
+    .timeline-card,
+    .contact-card,
+    .form-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.035));
+      box-shadow: 0 22px 70px rgba(0,0,0,0.22);
+      backdrop-filter: blur(14px);
+    }
+
+    .service-card,
+    .skill-card {
+      min-height: 146px;
+      padding: 22px;
+      display: grid;
+      align-content: start;
+      gap: 12px;
+      transition: transform 240ms ease, border-color 240ms ease, background 240ms ease;
+    }
+
+    .service-card:hover,
+    .skill-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(94, 231, 255, 0.55);
+      background: linear-gradient(180deg, rgba(94,231,255,0.12), rgba(255,77,184,0.07));
+    }
+
+    .card-icon {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      color: #050505;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--amber), var(--pink));
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: clamp(21px, 2vw, 29px);
+      line-height: 1.06;
+    }
+
+    .card-text {
+      margin: 0;
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.62;
+    }
+
+    .filter-bar {
+      position: sticky;
+      top: 74px;
+      z-index: 10;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin: 30px auto 34px;
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(7, 8, 11, 0.68);
+      backdrop-filter: blur(18px);
+    }
+
+    .filter {
+      min-height: 36px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 0 14px;
+      color: var(--muted);
+      background: rgba(255,255,255,0.045);
+      cursor: pointer;
+      transition: 180ms ease;
+    }
+
+    .filter:hover,
+    .filter.active {
+      color: #050505;
+      border-color: transparent;
+      background: linear-gradient(135deg, var(--cyan), var(--amber));
+    }
+
+    .project-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+    }
+
+    .project-card {
+      --tilt-x: 0deg;
+      --tilt-y: 0deg;
+      position: relative;
+      min-height: 360px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      background: #111;
+      isolation: isolate;
+      cursor: pointer;
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(0);
+      transition: opacity 260ms ease, transform 260ms ease, border-color 260ms ease;
+    }
+
+    .project-card:nth-child(4n + 1),
+    .project-card:nth-child(7n) {
+      min-height: 460px;
+    }
+
+    .project-card:hover {
+      border-color: rgba(255, 211, 110, 0.55);
+      transform: rotateX(var(--tilt-x)) rotateY(var(--tilt-y)) translateY(-8px);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-card img {
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      width: 100%;
+      height: 100%;
+      display: block;
+      object-fit: cover;
+      transition: transform 700ms ease, filter 700ms ease;
+    }
+
+    .project-card:hover img {
+      transform: scale(1.08);
+      filter: saturate(1.12) contrast(1.06);
+    }
+
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(115deg, rgba(255,255,255,0.16), transparent 22%),
+        linear-gradient(180deg, rgba(0,0,0,0.02), rgba(0,0,0,0.22) 35%, rgba(0,0,0,0.9));
+      opacity: 0.92;
+    }
+
+    .project-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(110deg, transparent 20%, rgba(255,255,255,0.24), transparent 45%);
+      transform: translateX(-120%);
+      transition: transform 620ms ease;
+      pointer-events: none;
+    }
+
+    .project-card:hover::after {
+      transform: translateX(120%);
+    }
+
+    .project-info {
+      position: relative;
+      z-index: 1;
+      min-height: inherit;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .project-chip {
+      width: max-content;
+      max-width: 100%;
+      padding: 7px 11px;
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 999px;
+      color: white;
+      background: rgba(0,0,0,0.52);
+      backdrop-filter: blur(10px);
+      font-size: 12px;
+      font-weight: 900;
+    }
+
+    .project-title {
+      margin: 0;
+      font-size: clamp(25px, 2.8vw, 42px);
+      line-height: 0.98;
+      font-weight: 950;
+    }
+
+    .project-desc {
+      margin: 0;
+      max-width: 34ch;
+      color: #e7e0d8;
+      line-height: 1.55;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 0.86fr 1.14fr;
+      gap: clamp(32px, 6vw, 74px);
+      align-items: center;
+    }
+
+    .about-photo {
+      min-height: 570px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      background: #111;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.34);
+    }
+
+    .about-photo img {
+      width: 100%;
+      height: 100%;
+      min-height: inherit;
+      display: block;
+      object-fit: cover;
+      object-position: center 18%;
+      transition: transform 700ms ease, filter 700ms ease;
+    }
+
+    .about-photo:hover img {
+      transform: scale(1.035);
+      filter: contrast(1.05) saturate(1.06);
+    }
+
+    .about-copy h2 {
+      max-width: 760px;
+    }
+
+    .about-copy p:not(.eyebrow) {
+      margin: 22px 0 0;
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.8;
+    }
+
+    .stats-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin-top: 28px;
+    }
+
+    .stat-card {
+      min-height: 96px;
+      padding: 18px;
+    }
+
+    .stat-card strong {
+      display: block;
+      font-size: 34px;
+      line-height: 1;
+    }
+
+    .stat-card span {
+      display: block;
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: 36px auto 0;
+      display: grid;
+      gap: 16px;
+    }
+
+    .timeline-card {
+      position: relative;
+      overflow: hidden;
+      padding: 20px 24px 20px 58px;
+    }
+
+    .timeline-card::before {
+      content: "";
+      position: absolute;
+      left: 22px;
+      top: 24px;
+      width: 16px;
+      height: 16px;
+      border: 5px solid var(--cyan);
+      border-radius: 50%;
+      background: var(--bg);
+      box-shadow: 0 0 22px rgba(94,231,255,0.7);
+    }
+
+    .year {
+      color: var(--amber);
+      letter-spacing: 0.34em;
+      font-weight: 950;
+      font-size: 12px;
+    }
+
+    .timeline-card h3 {
+      margin: 8px 0;
+      font-size: 26px;
+      line-height: 1.15;
+    }
+
+    .timeline-card p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.65;
+      font-size: 16px;
+    }
+
+    .skill-grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 24px;
+      margin-top: 34px;
+    }
+
+    .contact-card,
+    .form-card {
+      min-height: 330px;
+      padding: 24px;
+    }
+
+    .contact-card h3,
+    .form-card h3 {
+      margin: 0 0 18px;
+      font-size: 32px;
+    }
+
+    .contact-line {
+      margin: 18px 0;
+    }
+
+    .label {
+      color: var(--amber);
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      font-size: 12px;
+      font-weight: 950;
+    }
+
+    .value {
+      margin-top: 6px;
+      color: #f3eee8;
+      font-size: 20px;
+      overflow-wrap: anywhere;
+    }
+
+    .contact-link {
+      display: inline-flex;
+      width: fit-content;
+      max-width: 100%;
+      transition: color 180ms ease, transform 180ms ease;
+    }
+
+    .contact-link:hover {
+      color: var(--cyan);
+      transform: translateX(3px);
+    }
+
+    .status {
+      color: var(--lime);
+      font-weight: 950;
+    }
+
+    form {
+      display: grid;
+      gap: 12px;
+    }
+
+    input,
+    textarea {
+      width: 100%;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(0,0,0,0.28);
+      color: white;
+      padding: 14px 16px;
+      outline: none;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: rgba(94,231,255,0.65);
+      box-shadow: 0 0 0 4px rgba(94,231,255,0.1);
+    }
+
+    textarea {
+      min-height: 148px;
+      resize: vertical;
+    }
+
+    .send {
+      min-height: 48px;
+      border-radius: 999px;
+      color: #050505;
+      font-weight: 950;
+      background: linear-gradient(135deg, var(--amber), var(--cyan));
+    }
+
+    footer {
+      width: min(var(--max), calc(100% - 32px));
+      margin: 0 auto;
+      padding: 30px 0 42px;
+      border-top: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      gap: 20px;
+      color: var(--muted);
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: none;
+      place-items: center;
+      padding: 26px;
+      background: rgba(0,0,0,0.82);
+      backdrop-filter: blur(16px);
+    }
+
+    .lightbox.open {
+      display: grid;
+    }
+
+    .lightbox-panel {
+      position: relative;
+      width: min(1080px, 100%);
+      max-height: 90vh;
+      display: grid;
+      gap: 12px;
+    }
+
+    .lightbox img {
+      width: 100%;
+      max-height: 82vh;
+      display: block;
+      object-fit: contain;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: #111;
+      box-shadow: 0 30px 90px rgba(0,0,0,0.55);
+    }
+
+    .lightbox-caption {
+      color: var(--muted);
+      text-align: center;
+      font-weight: 800;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: -14px;
+      right: -14px;
+      width: 42px;
+      height: 42px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      color: white;
+      background: rgba(0,0,0,0.72);
+      cursor: pointer;
+      font-size: 24px;
+      line-height: 1;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 720ms ease, transform 720ms ease;
+      transition-delay: var(--delay, 0ms);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes shimmer {
+      0%, 100% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+    }
+
+    @keyframes slowSpin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes cardFloat {
+      0%, 100% { translate: 0 0; }
+      50% { translate: 0 -14px; }
+    }
+
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+
+    @media (max-width: 980px) {
+      .nav {
+        flex-wrap: wrap;
+        padding: 14px 0;
+      }
+
+      .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        overflow-x: auto;
+        padding-bottom: 2px;
+      }
+
+      section {
+        padding: 72px 0;
+      }
+
+      .hero {
+        grid-template-columns: 1fr;
+        min-height: auto;
+      }
+
+      .hero-board {
+        min-height: 500px;
+      }
+
+      .service-grid,
+      .project-grid,
+      .skill-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .about-grid,
+      .contact-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .about-photo {
+        min-height: 440px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .brand {
+        letter-spacing: 0.18em;
+      }
+
+      .hire {
+        padding: 0 12px;
+      }
+
+      .nav-links {
+        justify-content: flex-start;
+        font-size: 13px;
+      }
+
+      h1 {
+        font-size: clamp(58px, 20vw, 86px);
+        max-width: 100%;
+        overflow-wrap: anywhere;
+      }
+
+      h2 {
+        font-size: clamp(38px, 13vw, 58px);
+      }
+
+      .hero-board {
+        min-height: 390px;
+      }
+
+      .hero-copy,
+      .hero-board,
+      .hero .lead,
+      .hero .actions,
+      .hero .eyebrow {
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+      }
+
+      .hero .eyebrow {
+        letter-spacing: 0.18em;
+        line-height: 1.6;
+      }
+
+      .gradient-text {
+        display: block;
+      }
+
+      .service-grid,
+      .project-grid,
+      .skill-grid,
+      .stats-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .project-card,
+      .project-card:nth-child(4n + 1),
+      .project-card:nth-child(7n) {
+        min-height: 340px;
+      }
+
+      .about-photo {
+        min-height: 330px;
+      }
+
+      .filter-bar {
+        top: 116px;
+        justify-content: flex-start;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+      }
+
+      footer {
+        flex-direction: column;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Primary navigation">
+      <a class="brand" href="#home"><span class="brand-mark">N</span><span>NAMAN</span></a>
+      <div class="nav-links">
+        <a class="is-active" href="#home">Home</a>
+        <a href="#projects">Projects</a>
+        <a href="#about">About</a>
+        <a href="#journey">Journey</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <a class="hire" href="#contact">Hire Me</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Photoshop Artist & Graphic Designer</p>
+        <h1>NAMAN <span class="gradient-text">PORTFOLIO</span></h1>
+        <p class="lead">Cinematic posters, product ads, color grading, masking, retouching and social media visuals built with clean composition and bold impact.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">View Projects</a>
+          <a class="btn" href="#contact">Start a Project</a>
+        </div>
+      </div>
+
+      <div class="hero-board reveal" style="--delay: 140ms" aria-hidden="true">
+        <figure class="hero-card one"><img src="work/blackpanther.png" alt=""></figure>
+        <figure class="hero-card two"><img src="work/FORD%20MUSTANG.jpg" alt=""></figure>
+        <figure class="hero-card three"><img src="work/PRIME.jpg" alt=""></figure>
+      </div>
+    </section>
+
+    <div class="ticker" aria-hidden="true">
+      <div class="ticker-track">
+        <span>Poster Design</span><span>Photo Manipulation</span><span>Product Design</span><span>Brand Identity</span><span>Retouching</span><span>Color Grading</span><span>Social Media</span><span>Advertising</span>
+        <span>Poster Design</span><span>Photo Manipulation</span><span>Product Design</span><span>Brand Identity</span><span>Retouching</span><span>Color Grading</span><span>Social Media</span><span>Advertising</span>
+      </div>
+    </div>
+
+    <section id="services">
+      <div class="section-head reveal">
+        <p class="eyebrow">Services</p>
+        <h2>Design That Looks Premium And Sells Fast</h2>
+        <p class="lead">From Photoshop assignments to brand-ready creatives, every visual is arranged for clarity, contrast and attention.</p>
+      </div>
+      <div class="service-grid">
+        <article class="service-card reveal" style="--delay: 40ms"><div class="card-icon">PS</div><h3 class="card-title">Photoshop Editing</h3><p class="card-text">Masking, retouching, color correction and polished image cleanup.</p></article>
+        <article class="service-card reveal" style="--delay: 80ms"><div class="card-icon">AD</div><h3 class="card-title">Ad Creatives</h3><p class="card-text">Product and automobile advertisements with bold hierarchy.</p></article>
+        <article class="service-card reveal" style="--delay: 120ms"><div class="card-icon">SM</div><h3 class="card-title">Social Media</h3><p class="card-text">Posts, banners and campaign visuals made for fast scrolling feeds.</p></article>
+        <article class="service-card reveal" style="--delay: 160ms"><div class="card-icon">ID</div><h3 class="card-title">Brand Identity</h3><p class="card-text">Logo, typography and presentation systems with a sharp look.</p></article>
+        <article class="service-card reveal" style="--delay: 200ms"><div class="card-icon">3D</div><h3 class="card-title">Visual Concepts</h3><p class="card-text">Creative collages, matte painting and scene-based Photoshop work.</p></article>
+        <article class="service-card reveal" style="--delay: 240ms"><div class="card-icon">CG</div><h3 class="card-title">Color Grading</h3><p class="card-text">S-Log and cinematic enhancement with controlled color mood.</p></article>
+      </div>
+    </section>
+
+    <section id="projects">
+      <div class="section-head reveal">
+        <p class="eyebrow">Portfolio</p>
+        <h2>19 Projects From The Work Folder</h2>
+        <p class="lead">All project cards now use the real files from your `work` folder, with filters, hover motion and click-to-preview.</p>
+      </div>
+
+      <div class="filter-bar reveal" role="list" aria-label="Project filters">
+        <button class="filter active" data-filter="all">All</button>
+        <button class="filter" data-filter="poster">Poster</button>
+        <button class="filter" data-filter="ad">Ads</button>
+        <button class="filter" data-filter="retouch">Retouching</button>
+        <button class="filter" data-filter="masking">Masking</button>
+        <button class="filter" data-filter="branding">Branding</button>
+        <button class="filter" data-filter="concept">Concept</button>
+      </div>
+
+      <div class="project-grid" aria-live="polite">
+        <article class="project-card reveal" data-category="poster" data-title="Black Panther Poster"><img src="work/blackpanther.png" alt="Black Panther Poster"><div class="project-info"><span class="project-chip">Poster</span><h3 class="project-title">Black Panther</h3><p class="project-desc">Cinematic poster composition with dramatic contrast and hero framing.</p></div></article>
+        <article class="project-card reveal" data-category="ad" data-title="Ford Mustang Ad"><img src="work/FORD%20MUSTANG.jpg" alt="Ford Mustang Ad"><div class="project-info"><span class="project-chip">Ad Creative</span><h3 class="project-title">Ford Mustang</h3><p class="project-desc">Automotive ad visual with speed, power and clean product focus.</p></div></article>
+        <article class="project-card reveal" data-category="social" data-title="Social Media Post"><img src="work/SOCIAL%20MEDIA%20POST.png" alt="Social Media Post"><div class="project-info"><span class="project-chip">Social Media</span><h3 class="project-title">Social Post</h3><p class="project-desc">Feed-ready layout designed for quick attention and readable messaging.</p></div></article>
+        <article class="project-card reveal" data-category="masking" data-title="Clip Mask"><img src="work/CLIPMASK.png" alt="Clip Mask"><div class="project-info"><span class="project-chip">Masking</span><h3 class="project-title">Clip Mask</h3><p class="project-desc">Photoshop clipping and image placement exercise with crisp edges.</p></div></article>
+        <article class="project-card reveal" data-category="retouch" data-title="Lens Distortion"><img src="work/lens%20distortion.png" alt="Lens Distortion"><div class="project-info"><span class="project-chip">Retouching</span><h3 class="project-title">Lens Distortion</h3><p class="project-desc">Correction and perspective cleanup for a cleaner final frame.</p></div></article>
+        <article class="project-card reveal" data-category="retouch" data-title="Healing And Spot"><img src="work/healing&amp;spot.png" alt="Healing And Spot"><div class="project-info"><span class="project-chip">Retouching</span><h3 class="project-title">Healing & Spot</h3><p class="project-desc">Skin and surface cleanup using healing tools and detailed correction.</p></div></article>
+        <article class="project-card reveal" data-category="ad" data-title="Prime Product Design"><img src="work/PRIME.jpg" alt="Prime Product Design"><div class="project-info"><span class="project-chip">Product Ad</span><h3 class="project-title">Prime Drink</h3><p class="project-desc">Bright product-first composition for energetic campaign visuals.</p></div></article>
+        <article class="project-card reveal" data-category="retouch" data-title="Red Eye Correction"><img src="work/redeye.png" alt="Red Eye Correction"><div class="project-info"><span class="project-chip">Retouching</span><h3 class="project-title">Red Eye Fix</h3><p class="project-desc">Before-after correction focused on natural eye detail.</p></div></article>
+        <article class="project-card reveal" data-category="masking" data-title="Channel Masking"><img src="work/CHANNEL%20MASKING.png" alt="Channel Masking"><div class="project-info"><span class="project-chip">Masking</span><h3 class="project-title">Channel Masking</h3><p class="project-desc">Hair and edge selection using channel-based masking techniques.</p></div></article>
+        <article class="project-card reveal" data-category="ad" data-title="Cars Collection"><img src="work/carscollectioncreate.jpg" alt="Cars Collection"><div class="project-info"><span class="project-chip">Automotive</span><h3 class="project-title">Cars Collection</h3><p class="project-desc">Collection-style visual with layered vehicles and strong composition.</p></div></article>
+        <article class="project-card reveal" data-category="branding" data-title="Raw Logo"><img src="work/RAWLOGO.png" alt="Raw Logo"><div class="project-info"><span class="project-chip">Branding</span><h3 class="project-title">Raw Logo</h3><p class="project-desc">Logo concept with direct, high-contrast identity treatment.</p></div></article>
+        <article class="project-card reveal" data-category="concept" data-title="Matte Painting"><img src="work/mattepainting.jpg" alt="Matte Painting"><div class="project-info"><span class="project-chip">Concept Art</span><h3 class="project-title">Matte Painting</h3><p class="project-desc">Scene building and atmosphere work for cinematic digital art.</p></div></article>
+        <article class="project-card reveal" data-category="concept" data-title="Environment Collage"><img src="work/environment%20collage%20update.png" alt="Environment Collage"><div class="project-info"><span class="project-chip">Collage</span><h3 class="project-title">Environment Collage</h3><p class="project-desc">Large-format environment composition with multiple blended elements.</p></div></article>
+        <article class="project-card reveal" data-category="branding" data-title="Fonts Collage"><img src="work/fonts%20collage.jpg" alt="Fonts Collage"><div class="project-info"><span class="project-chip">Typography</span><h3 class="project-title">Fonts Collage</h3><p class="project-desc">Type exploration focused on contrast, spacing and visual rhythm.</p></div></article>
+        <article class="project-card reveal" data-category="masking" data-title="Clip Masking"><img src="work/CLIPMASKING.png" alt="Clip Masking"><div class="project-info"><span class="project-chip">Masking</span><h3 class="project-title">Clip Masking</h3><p class="project-desc">Clean mask workflow and composition practice.</p></div></article>
+        <article class="project-card reveal" data-category="ad" data-title="Product Design"><img src="work/PRODUCT%20DESIGN.png" alt="Product Design"><div class="project-info"><span class="project-chip">Product Design</span><h3 class="project-title">Product Design</h3><p class="project-desc">Premium product composition with reflective detail and depth.</p></div></article>
+        <article class="project-card reveal" data-category="retouch" data-title="S-Log Color Grading"><img src="work/S-LOG%20COLORGRADING.png" alt="S-Log Color Grading"><div class="project-info"><span class="project-chip">Color Grading</span><h3 class="project-title">S-Log Grade</h3><p class="project-desc">Flat footage color enhancement with cinematic contrast.</p></div></article>
+        <article class="project-card reveal" data-category="retouch" data-title="Passport Photo"><img src="work/PASSPORTPHOTO.png" alt="Passport Photo"><div class="project-info"><span class="project-chip">Photo Edit</span><h3 class="project-title">Passport Photo</h3><p class="project-desc">Formal photo editing with clean background and balanced tone.</p></div></article>
+        <article class="project-card reveal" data-category="concept" data-title="Vanishing Point Box"><img src="work/VANISHINGPOINT%20BOX.png" alt="Vanishing Point Box"><div class="project-info"><span class="project-chip">Perspective</span><h3 class="project-title">Vanishing Point Box</h3><p class="project-desc">Perspective placement and box mockup using vanishing point workflow.</p></div></article>
+      </div>
+    </section>
+
+    <section id="about">
+      <div class="about-grid">
+        <div class="about-photo reveal">
+          <img src="assets/profile.png" alt="Naman portrait">
+        </div>
+        <div class="about-copy reveal">
+          <p class="eyebrow">About Me</p>
+          <h2>Building Sharp Visuals With Photoshop Craft</h2>
+          <p>Hi, I'm <strong>Naman</strong>, a graphic designer focused on Photoshop, poster design, product ads, retouching, masking and cinematic compositions. This portfolio now shows the real work-folder projects in a cleaner gallery.</p>
+          <p>I like bold contrast, readable layouts and edits that feel intentional from the first glance.</p>
+          <div class="stats-grid">
+            <div class="stat-card"><strong>19</strong><span>Work Folder Projects</span></div>
+            <div class="stat-card"><strong>7</strong><span>Design Categories</span></div>
+            <div class="stat-card"><strong>PS</strong><span>Adobe Photoshop</span></div>
+            <div class="stat-card"><strong>Open</strong><span>Available for Freelance</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="journey">
+      <div class="section-head reveal">
+        <p class="eyebrow">Journey</p>
+        <h2>My Design Journey</h2>
+        <p class="lead">From Photoshop basics to complete visual campaigns, each project adds stronger control over composition, color and story.</p>
+      </div>
+      <div class="timeline">
+        <article class="timeline-card reveal"><div class="year">2024</div><h3>Started Learning Photoshop</h3><p>Built fundamentals in selections, masking, retouching and image correction.</p></article>
+        <article class="timeline-card reveal"><div class="year">2025</div><h3>Poster And Advertisement Work</h3><p>Practiced car ads, product creatives, social posts and cinematic compositions.</p></article>
+        <article class="timeline-card reveal"><div class="year">2026</div><h3>Portfolio Upgrade</h3><p>Organized real projects into a polished animated website with filtering and previews.</p></article>
+        <article class="timeline-card reveal"><div class="year">NOW</div><h3>Open For Opportunities</h3><p>Available for freelance graphics, Photoshop editing and creative collaboration.</p></article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="section-head reveal">
+        <p class="eyebrow">Skills</p>
+        <h2>What I Do Best</h2>
+        <p class="lead">A practical Photoshop skill set for posters, ads, social content and clean image finishing.</p>
+      </div>
+      <div class="skill-grid">
+        <article class="skill-card reveal"><div class="card-icon">PS</div><h3 class="card-title">Photoshop</h3><p class="card-text">Advanced editing, cleanup and layered compositions.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">MS</div><h3 class="card-title">Masking</h3><p class="card-text">Clip masks, channel masks and detailed cutouts.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">RT</div><h3 class="card-title">Retouching</h3><p class="card-text">Healing, spot correction and photo polish.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">AD</div><h3 class="card-title">Advertising</h3><p class="card-text">Product and automobile creatives with strong hierarchy.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">CG</div><h3 class="card-title">Color Grading</h3><p class="card-text">Cinematic tone, contrast and mood correction.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">TY</div><h3 class="card-title">Typography</h3><p class="card-text">Readable type systems and expressive layouts.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">CO</div><h3 class="card-title">Collage</h3><p class="card-text">Environment compositions and blended concept art.</p></article>
+        <article class="skill-card reveal"><div class="card-icon">BR</div><h3 class="card-title">Branding</h3><p class="card-text">Logo and identity concepts with a bold finish.</p></article>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="section-head reveal">
+        <p class="eyebrow">Contact</p>
+        <h2>Let's Work Together</h2>
+        <p class="lead">Have a design idea or project? Send the details and I will get back to you.</p>
+      </div>
+      <div class="contact-layout">
+        <aside class="contact-card reveal">
+          <h3>Contact Information</h3>
+          <div class="contact-line"><div class="label">Email</div><div class="value"><a class="contact-link" href="mailto:1naman2006@gmail.com">1naman2006@gmail.com</a></div></div>
+          <div class="contact-line"><div class="label">Instagram</div><div class="value"><a class="contact-link" href="https://instagram.com/s_corps25" target="_blank" rel="noreferrer">@s_corps25</a></div></div>
+          <div class="contact-line"><div class="label">Status</div><div class="value status">Available for Freelance</div></div>
+        </aside>
+
+        <div class="form-card reveal">
+          <h3>Project Details</h3>
+          <form id="contactForm">
+            <input type="text" name="from_name" placeholder="Your Name" required>
+            <input type="email" name="from_email" placeholder="Your Email" required>
+            <input type="text" name="subject" placeholder="Subject" required>
+            <textarea name="message" placeholder="Your Message" required></textarea>
+            <button class="send" type="submit">Send Message</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div>
+      <div class="brand"><span class="brand-mark">N</span><span>NAMAN</span></div>
+      <div>Graphic Designer | Photoshop Artist</div>
+    </div>
+    <div>© 2026 Naman. Portfolio redesigned with HTML, CSS and motion.</div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-panel" role="dialog" aria-modal="true" aria-label="Project preview">
+      <button class="lightbox-close" type="button" aria-label="Close preview">×</button>
+      <img src="" alt="">
+      <div class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+  <script>
+    if (window.emailjs) {
+      emailjs.init("8u-OSK1uby6n82eBs");
+    }
+
+    const contactForm = document.getElementById("contactForm");
+
+    if (contactForm && window.emailjs) {
+      contactForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        const button = contactForm.querySelector("button");
+        button.disabled = true;
+        button.textContent = "Sending...";
+
+        emailjs.sendForm("service_c1w7o3m", "template_i5cvtgx", contactForm)
+          .then(() => {
+            alert("Message sent successfully!");
+            contactForm.reset();
+            button.disabled = false;
+            button.textContent = "Send Message";
+          })
+          .catch((error) => {
+            console.error(error);
+            alert("Failed to send message.");
+            button.disabled = false;
+            button.textContent = "Send Message";
+          });
+      });
+    }
+
+    const revealItems = document.querySelectorAll(".reveal");
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in-view");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.14 });
+
+    revealItems.forEach((item) => observer.observe(item));
+
+    const filterButtons = document.querySelectorAll(".filter");
+    const projectCards = document.querySelectorAll(".project-card");
+
+    filterButtons.forEach((button) => {
+      button.addEventListener("click", () => {
+        filterButtons.forEach((item) => item.classList.remove("active"));
+        button.classList.add("active");
+
+        const filter = button.dataset.filter;
+        projectCards.forEach((card) => {
+          const visible = filter === "all" || card.dataset.category === filter;
+          card.classList.toggle("is-hidden", !visible);
+        });
+      });
+    });
+
+    projectCards.forEach((card) => {
+      card.addEventListener("mousemove", (event) => {
+        const rect = card.getBoundingClientRect();
+        const x = (event.clientX - rect.left) / rect.width - 0.5;
+        const y = (event.clientY - rect.top) / rect.height - 0.5;
+        card.style.setProperty("--tilt-y", `${x * 7}deg`);
+        card.style.setProperty("--tilt-x", `${y * -7}deg`);
+      });
+
+      card.addEventListener("mouseleave", () => {
+        card.style.setProperty("--tilt-y", "0deg");
+        card.style.setProperty("--tilt-x", "0deg");
+      });
+    });
+
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = lightbox.querySelector("img");
+    const lightboxCaption = lightbox.querySelector(".lightbox-caption");
+    const lightboxClose = lightbox.querySelector(".lightbox-close");
+
+    projectCards.forEach((card) => {
+      card.addEventListener("click", () => {
+        const img = card.querySelector("img");
+        lightboxImage.src = img.currentSrc || img.src;
+        lightboxImage.alt = img.alt;
+        lightboxCaption.textContent = card.dataset.title || img.alt;
+        lightbox.classList.add("open");
+        lightbox.setAttribute("aria-hidden", "false");
+      });
+    });
+
+    const closeLightbox = () => {
+      lightbox.classList.remove("open");
+      lightbox.setAttribute("aria-hidden", "true");
+      lightboxImage.src = "";
+    };
+
+    lightboxClose.addEventListener("click", closeLightbox);
+    lightbox.addEventListener("click", (event) => {
+      if (event.target === lightbox) closeLightbox();
+    });
+    window.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && lightbox.classList.contains("open")) closeLightbox();
+    });
+
+    const sections = document.querySelectorAll("main section[id]");
+    const navLinks = document.querySelectorAll(".nav-links a");
+
+    const navObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach((link) => {
+          link.classList.toggle("is-active", link.getAttribute("href") === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: "-40% 0px -54% 0px" });
+
+    sections.forEach((section) => navObserver.observe(section));
+  </script>
+</body>
+</html>
